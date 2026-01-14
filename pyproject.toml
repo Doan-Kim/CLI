@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "image-cli"
+version = "1.0.0"
+description = "DOS 스타일 이미지 해석 및 처리 CLI 도구"
+requires-python = ">=3.8"
+dependencies = [
+    "click>=8.0.0",
+    "Pillow>=9.0.0",
+    "opencv-python>=4.5.0",
+    "numpy>=1.20.0",
+]
+
+[project.optional-dependencies]
+ocr = [
+    "pytesseract>=0.3.0",
+    "easyocr>=1.6.0",
+]
+ai = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+]
+
+[project.scripts]
+imgcli = "main:cli"
